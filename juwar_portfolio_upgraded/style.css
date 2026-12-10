@@ -99,7 +99,7 @@ button { color: inherit; }
 
 /* Hero */
 .home { position: relative; isolation: isolate; min-height: min(790px, calc(100svh - var(--header-height))); display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 5%; padding-top: 85px; padding-bottom: 110px; overflow: hidden; }
-.hero-grid { position: absolute; z-index: -2; inset: 0; opacity: .25; background-image: linear-gradient(rgba(90, 190, 210, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(90, 190, 210, .07) 1px, transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(to bottom, black, transparent 92%); }
+.hero-grid { position: absolute; z-index: -2; inset: 0; opacity: .25; background-image: linear-gradient(rgba(90, 190, 210, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(90, 190, 210, .07) 1px, transparent 1px); background-size: 48px 48px; -webkit-mask-image: linear-gradient(to bottom, black, transparent 92%); mask-image: linear-gradient(to bottom, black, transparent 92%); }
 .hero-glow { position: absolute; z-index: -1; width: 440px; height: 440px; border-radius: 50%; filter: blur(90px); pointer-events: none; }
 .hero-glow-one { top: -190px; left: -170px; background: rgba(0, 208, 224, .13); }
 .hero-glow-two { right: -210px; bottom: -240px; background: rgba(89, 117, 255, .15); }
@@ -327,5 +327,30 @@ button { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .reveal { opacity: 1; transform: none; }
+}
+
+
+/* Accessibility and finishing touches */
+:where(a, button, input, textarea):focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+::selection { color: #06141b; background: var(--accent); }
+img { max-width: 100%; }
+button, input, textarea { font: inherit; }
+.navbar a[aria-current="location"] { color: var(--accent); }
+.form-note { line-height: 1.65; }
+.contact-form [aria-invalid="true"] {
+    border-color: #e56b78;
+    box-shadow: 0 0 0 3px rgba(229, 107, 120, .1);
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
     .reveal { opacity: 1; transform: none; }
 }

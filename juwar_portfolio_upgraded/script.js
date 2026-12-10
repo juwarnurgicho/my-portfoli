@@ -138,7 +138,8 @@ let deleting = false;
 let typingTimeout;
 
 function typeEffect() {
-    if (!typingElement || prefersReducedMotion) return;
+    typingTimeout = null;
+    if (!typingElement || prefersReducedMotion || document.hidden) return;
     const currentRole = roles[roleIndex];
     charIndex += deleting ? -1 : 1;
     typingElement.textContent = currentRole.substring(0, charIndex);
@@ -178,18 +179,33 @@ document.querySelectorAll("[data-project]").forEach((link) => {
 });
 
 // Contact form uses mailto because this static project has no server-side endpoint.
+// Set data-recipient on #contactForm to the email address that should receive messages.
 const contactForm = document.getElementById("contactForm");
 contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!contactForm.reportValidity()) return;
 
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const message = document.getElementById("message").value.trim();
-    const recipient = "your@email.com"; // Replace with your real email address.
+    const nameField = document.getElementById("name");
+    const emailField = document.getElementById("email");
+    const messageField = document.getElementById("message");
+    const name = nameField.value.trim();
+    const email = emailField.value.trim();
+    const message = messageField.value.trim();
+    const recipient = (contactForm.dataset.recipient || "").trim();
+
+    [nameField, emailField, messageField].forEach((field) => {
+        field.toggleAttribute("aria-invalid", !field.value.trim());
+    });
 
     if (!name || !email || !message) {
         showToast("Please complete all fields before sending.");
+        return;
+    }
+
+    if (!recipient || recipient === "your@email.com" || !recipient.includes("@")) {
+        showToast("Add your email address to the contact form's data-recipient setting first.");
+        document.getElementById("formNote").textContent =
+            "Setup needed: replace your@email.com in the form's data-recipient attribute with your real email.";
         return;
     }
 
@@ -204,6 +220,10 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 // Clean up any scheduled typing work if the page is being hidden.
 document.addEventListener("visibilitychange", () => {
-    if (document.hidden && typingTimeout) window.clearTimeout(typingTimeout);
-    else if (!document.hidden && typingElement && !prefersReducedMotion) typeEffect();
+    if (document.hidden && typingTimeout) {
+        window.clearTimeout(typingTimeout);
+        typingTimeout = null;
+    } else if (!document.hidden && typingElement && !prefersReducedMotion && !typingTimeout) {
+        typingTimeout = window.setTimeout(typeEffect, 250);
+    }
 });

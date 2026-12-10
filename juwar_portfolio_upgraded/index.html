@@ -4,7 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080e16">
-    <meta name="description" content="Juwar's developer portfolio — web development, responsive interfaces and database-driven applications.">
+    <meta name="description" content="Explore Juwar’s portfolio: responsive web development, thoughtful interfaces and database-driven applications.">
+    <meta name="author" content="Juwar">
+    <meta name="color-scheme" content="dark light">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Juwar | Web Developer">
+    <meta property="og:description" content="I build responsive, user-friendly web experiences.">
+    <meta name="twitter:card" content="summary">
+
     <title>Juwar | Full-Stack Developer</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,10 +40,10 @@
         <div class="header-actions">
             <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to light theme" title="Toggle theme">
                 <i class="fas fa-sun" aria-hidden="true"></i>
-            </button> 
-             <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navbar">
+            </button>
+            <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navbar">
                 <i class="fas fa-bars" aria-hidden="true"></i>
-            </button> 
+            </button>
         </div>
     </header>
 
@@ -50,7 +57,7 @@
             <div class="home-content">
                 <p class="eyebrow"><span class="status-dot"></span> WELCOME TO MY PORTFOLIO</p>
                 <h1 id="hero-title">Hi, I'm <span class="gradient-text">Juwar.</span></h1>
-                <h2 class="typing-text">I build <span id="typing">web experiences</span><span class="typing-caret" aria-hidden="true"></span></h2>
+                <h2 class="typing-text">I build <span id="typing" aria-live="off">web experiences</span><span class="typing-caret" aria-hidden="true"></span></h2>
                 <p class="intro">
                     I'm a developer focused on building modern, responsive and user-friendly web applications.
                     I enjoy turning ideas into useful digital experiences with clean code and thoughtful design.
@@ -201,7 +208,7 @@
                     <p>Have a project, question or collaboration idea? Send a message and let's start a conversation.</p>
                     <a class="contact-email" href="mailto:juwarnurgicho@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> juwarnurgicho@gmail.com</a>
                 </div>
-                <form id="contactForm" class="contact-form">
+                <form id="contactForm" class="contact-form" data-recipient="your@email.com">
                     <label for="name">Your name</label>
                     <input type="text" id="name" name="name" placeholder="Enter your name" autocomplete="name" required maxlength="80">
                     <label for="email">Email address</label>
@@ -209,7 +216,7 @@
                     <label for="message">Your message</label>
                     <textarea id="message" name="message" placeholder="Tell me a little about your idea..." required maxlength="3000" rows="5"></textarea>
                     <button type="submit" class="btn btn-primary form-submit">Send message <i class="fas fa-paper-plane" aria-hidden="true"></i></button>
-                    <p class="form-note">This form opens your default email application. No message is stored on this website.</p>
+                    <p class="form-note" id="formNote" aria-live="polite">This form opens your default email application. No message is stored on this website.</p>
                 </form>
             </div>
         </section>
